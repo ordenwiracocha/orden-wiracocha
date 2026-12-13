@@ -4,35 +4,327 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Orden de Wiracocha</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Tipografías elegantes similares a tu diseño -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =========================================
+           COLORES Y ESTILOS FÁCILES DE EDITAR
+           ========================================= */
+        :root {
+            --azul-oscuro: #082438;
+            --dorado: #e2b857;
+            --dorado-claro: #f7d98c;
+            --blanco: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--azul-oscuro);
+            color: var(--blanco);
+            line-height: 1.6;
+        }
+
+        h1, h2, .titulo-serif { font-family: 'Cinzel', serif; }
+
+        /* --- ENCABEZADO Y MENÚ --- */
+        header {
+            background: linear-gradient(to bottom, #051826, #0b3350);
+            position: relative;
+        }
+
+        .top-bar {
+            display: flex;
+            align-items: center;
+            padding: 15px 5%;
+            gap: 20px;
+        }
+
+        .logo {
+            width: 110px; /* Ajusta el tamaño de tu logo aquí */
+            height: auto;
+            z-index: 10;
+        }
+
+        .titulo-principal {
+            color: var(--dorado-claro);
+            font-size: 2.2rem;
+            letter-spacing: 2px;
+        }
+
+        nav {
+            background: linear-gradient(90deg, #b88a2d, var(--dorado-claro), #b88a2d);
+            padding: 8px 5% 8px 160px; /* Espacio para que no choque con el logo */
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--azul-oscuro);
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 5px 12px;
+            border-radius: 3px;
+            transition: 0.3s;
+        }
+
+        nav a.activo, nav a:hover {
+            background-color: var(--azul-oscuro);
+            color: var(--dorado-claro);
+        }
+
+        /* --- PORTADA PRINCIPAL (HERO) --- */
+        .hero {
+            /* CAMBIA 'fondo-montanas.jpg' POR TU IMAGEN DE PORTADA */
+            background: url('fondo-montanas.jpg') center/cover no-repeat;
+            height: 450px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: flex-end;
+            padding: 0 8%;
+            border-bottom: 3px solid var(--dorado);
+        }
+
+        .hero img {
+            max-height: 92%;
+            object-fit: contain;
+        }
+
+        /* --- SECCIÓN DE 3 TARJETAS --- */
+        .tarjetas-contenedor {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 60px 8% 40px;
+            background: radial-gradient(circle at top, #11456b, var(--azul-oscuro));
+        }
+
+        .tarjeta {
+            border: 1.5px solid var(--dorado);
+            padding: 45px 25px 30px;
+            text-align: center;
+            position: relative;
+            background: rgba(5, 24, 38, 0.6);
+        }
+
+        .tarjeta-icono {
+            width: 65px;
+            height: 65px;
+            background: var(--azul-oscuro);
+            border: 2px solid var(--dorado);
+            border-radius: 50%;
+            padding: 10px;
+            position: absolute;
+            top: -33px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .tarjeta h2 {
+            color: var(--blanco);
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .tarjeta p {
+            font-size: 0.9rem;
+            color: #e0e6ed;
+            margin-bottom: 20px;
+        }
+
+        .btn-ver-mas {
+            color: var(--dorado-claro);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        /* --- SECCIÓN ÚNETE Y REDES --- */
+        .unete-seccion {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 8% 0;
+            background: linear-gradient(to right, #061b2b, #0d3a5c);
+            border-top: 2px solid var(--dorado);
+            border-bottom: 8px solid var(--dorado);
+        }
+
+        .unete-imagen img {
+            max-height: 300px;
+            display: block;
+        }
+
+        .unete-texto {
+            max-width: 420px;
+            padding: 20px 0;
+        }
+
+        .unete-texto h2 {
+            color: var(--dorado-claro);
+            font-size: 2rem;
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        .unete-texto p {
+            font-style: italic;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .btn-dorado {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--dorado), var(--dorado-claro));
+            color: var(--azul-oscuro);
+            padding: 10px 22px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .redes-sociales {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .redes-sociales h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--dorado-claro);
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+
+        .redes-iconos {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .red-item {
+            text-decoration: none;
+            color: var(--blanco);
+            font-size: 0.8rem;
+        }
+
+        .red-item img {
+            width: 45px;
+            height: 45px;
+            display: block;
+            margin: 0 auto 5px;
+        }
+
+        /* --- ADAPTACIÓN PARA CELULARES --- */
+        @media (max-width: 768px) {
+            .top-bar { flex-direction: column; text-align: center; }
+            nav { padding: 10px; }
+            nav ul { justify-content: center; gap: 10px; }
+            .hero { height: 320px; justify-content: center; }
+            .unete-seccion { justify-content: center; text-align: center; }
+        }
+    </style>
 </head>
 <body>
-    <div class="background-overlay"></div>
-    
-    <main class="container">
-        <header class="header-logo">
-            <h2 class="sub-title">ORDEN DE WIRACOCHA</h2>
-            <div class="divider">
-                <span class="line"></span>
-                <span class="diamond">◆</span>
-                <span class="line"></span>
+
+    <!-- 1. ENCABEZADO Y MENÚ -->
+    <header>
+        <div class="top-bar">
+            <!-- CAMBIA 'logo.png' POR EL NOMBRE DE TU ESCUDO -->
+            <img src="logo.png" alt="Logo Orden de Wiracocha" class="logo">
+            <h1 class="titulo-principal">ORDEN DE WIRACOCHA</h1>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="#" class="activo">INICIO</a></li>
+                <li><a href="#quienes">QUIÉNES SOMOS</a></li>
+                <li><a href="#creemos">EN QUÉ CREEMOS</a></li>
+                <li><a href="#actividades">NUESTRAS ACTIVIDADES</a></li>
+                <li><a href="#noticias">NOTICIAS</a></li>
+                <li><a href="#libreria">LIBRERÍA</a></li>
+                <li><a href="#unete">ÚNETE A NOSOTROS</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 2. IMAGEN PRINCIPAL (PORTADA) -->
+    <section class="hero">
+        <!-- CAMBIA 'pareja-uniforme.png' POR TU IMAGEN SIN FONDO DE LOS INTEGRANTES -->
+        <img src="pareja-uniforme.png" alt="Miembros de la Orden">
+    </section>
+
+    <!-- 3. BLOQUES DE PRINCIPIOS, VALORES Y ACTIVIDADES -->
+    <section class="tarjetas-contenedor">
+        
+        <!-- Tarjeta 1 -->
+        <div class="tarjeta">
+            <img src="icono-sol.png" alt="Icono Principios" class="tarjeta-icono">
+            <h2>PRINCIPIOS</h2>
+            <p>La Orden de Wiracocha se fundamenta en la honestidad, el respeto, la solidaridad y el compromiso con nuestra cultura y nuestra gente.</p>
+            <a href="#" class="btn-ver-mas">VER MÁS →</a>
+        </div>
+
+        <!-- Tarjeta 2 -->
+        <div class="tarjeta">
+            <img src="icono-wiracocha.png" alt="Icono Valores" class="tarjeta-icono">
+            <h2>VALORES</h2>
+            <p>Promovemos la identidad cultural, la disciplina, la responsabilidad, la empatía y el servicio a la comunidad.</p>
+            <a href="#" class="btn-ver-mas">VER MÁS →</a>
+        </div>
+
+        <!-- Tarjeta 3 -->
+        <div class="tarjeta">
+            <img src="icono-comunidad.png" alt="Icono Actividades" class="tarjeta-icono">
+            <h2>ACTIVIDADES</h2>
+            <p>Desarrollamos proyectos culturales, programas de apoyo social, formación integral y actividades de integración comunitaria.</p>
+            <a href="#" class="btn-ver-mas">VER MÁS →</a>
+        </div>
+
+    </section>
+
+    <!-- 4. PIE DE PÁGINA: ÚNETE Y REDES -->
+    <footer class="unete-seccion" id="unete">
+        <div class="unete-imagen">
+            <!-- CAMBIA 'mujer-invitando.png' POR TU IMAGEN SIN FONDO -->
+            <img src="mujer-invitando.png" alt="Únete a nosotros">
+        </div>
+
+        <div class="unete-texto">
+            <h2>ÚNETE<br>A NOSOTROS</h2>
+            <p>Sé parte de una comunidad que valora su cultura, sirve a su gente y construye un mejor futuro.</p>
+            <a href="#" class="btn-dorado">CONOCE CÓMO UNIRTE →</a>
+        </div>
+
+        <div class="redes-sociales">
+            <h3>SÍGUENOS EN NUESTRAS REDES</h3>
+            <div class="redes-iconos">
+                <a href="#" class="red-item">
+                    <img src="icono-x.png" alt="X">
+                    <span>X</span>
+                </a>
+                <a href="#" class="red-item">
+                    <img src="icono-fb.png" alt="Facebook">
+                    <span>Facebook</span>
+                </a>
+                <a href="#" class="red-item">
+                    <img src="icono-yt.png" alt="Youtube">
+                    <span>Youtube</span>
+                </a>
             </div>
-        </header>
+        </div>
+    </footer>
 
-        <section class="content-box">
-            <h1 class="main-title">PRÓXIMAMENTE</h1>
-            <p class="tagline">"Estamos preparando algo que cambiará este lado del continente."</p>
-            <p class="description">
-                Una entidad comprometida con la cultura, la educación y la defensa de la dignidad humana. Muy pronto presentaremos nuestra plataforma oficial.
-            </p>
-        </section>
-
-        <footer>
-            <p class="copyright">&copy; 2026 Orden de Wiracocha — Todos los derechos reservados.</p>
-        </footer>
-    </main>
 </body>
 </html>
