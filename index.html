@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#06182c">
-  <meta name="description" content="Orden de Wiracocha: cultura, identidad, valores y servicio a la comunidad.">
+  <meta name="description" content="Orden de Wiracocha: educación, cultura, identidad, principios, valores y defensa de los derechos.">
   <title>Orden de Wiracocha</title>
 
   <!-- Fuentes sans serif. Si no hay conexión, se usarán las fuentes de respaldo. -->
@@ -121,9 +121,10 @@
     }
 
     /*
-      El lienzo de la página mide hasta 1280 px de ancho y al menos 720 px
-      de alto. La imagen de fondo conserva su tamaño original (1031 × 282):
-      NO se amplía para llenar el banner. El espacio que sobra queda azul.
+      La página completa tiene un ancho máximo de 1280 px y queda centrada.
+      La imagen panorámica ocupa TODO el ancho del banner, como en la referencia.
+      Se escala proporcionalmente para cubrir el área del banner (sin estirarla);
+      el fondo azul aparece a los lados de la PÁGINA en monitores más anchos.
     */
     .hero-banner {
       min-height: 282px;
@@ -135,7 +136,7 @@
       background-color: #102e4c;
       background-image: linear-gradient(90deg, rgb(5 20 36 / 12%), rgb(5 20 36 / 4%)),
                         url("imagenes/fondo_ruinas.jpg");
-      background-size: 100% 100%, 1031px 282px;
+      background-size: 100% 100%, cover;
       background-position: center, center;
       background-repeat: no-repeat;
       border-bottom: 3px solid var(--gold);
@@ -356,7 +357,7 @@
       .main-nav { padding: 8px 16px; }
       .main-nav ul { justify-content: center; gap: 5px 8px; }
       .main-nav a { font-size: .68rem; }
-      .hero-banner { background-size: 100% 100%, contain; }
+      .hero-banner { background-size: 100% 100%, cover; background-position: center, center; }
       .cards-section { gap: 12px; padding: 27px 18px 20px; }
       .info-card { padding: 24px 12px 14px; }
       .info-card p { font-size: .78rem; }
@@ -391,7 +392,7 @@
       .hero-banner {
         min-height: 210px;
         padding: 10px;
-        background-size: 100% 100%, contain;
+        background-size: 100% 100%, cover;
         background-position: center, center;
       }
       .hero-personajes { max-width: 70%; max-height: 100%; }
