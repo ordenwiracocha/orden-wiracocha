@@ -121,14 +121,12 @@
     }
 
     /*
-      La imagen original fondo_ruinas.jpg mide 1031 × 282.
-      Se muestra como fondo del banner; cover llena el área y puede recortar
-      un poco de los bordes según la proporción de pantalla.
-      Para máxima nitidez en un banner 1280 px de ancho, conviene crear una
-      versión de al menos 1280 px de ancho (idealmente 1920 × 525 o superior).
+      El lienzo de la página mide hasta 1280 px de ancho y al menos 720 px
+      de alto. La imagen de fondo conserva su tamaño original (1031 × 282):
+      NO se amplía para llenar el banner. El espacio que sobra queda azul.
     */
     .hero-banner {
-      min-height: 250px;
+      min-height: 282px;
       position: relative;
       display: flex;
       align-items: flex-end;
@@ -137,8 +135,8 @@
       background-color: #102e4c;
       background-image: linear-gradient(90deg, rgb(5 20 36 / 12%), rgb(5 20 36 / 4%)),
                         url("imagenes/fondo_ruinas.jpg");
-      background-size: cover;
-      background-position: center;
+      background-size: 100% 100%, 1031px 282px;
+      background-position: center, center;
       background-repeat: no-repeat;
       border-bottom: 3px solid var(--gold);
     }
@@ -340,7 +338,6 @@
       .page-shell { min-height: 720px; }
       .brand-row { min-height: 58px; }
       .brand-logo { width: 100px; height: 100px; }
-      .hero-banner { min-height: 235px; }
       .cards-section { padding-top: 23px; padding-bottom: 16px; }
       .info-card { padding-top: 23px; padding-bottom: 12px; }
       .info-card p { font-size: .8rem; }
@@ -352,13 +349,14 @@
     @media (min-width: 600px) and (max-width: 899px) {
       .page-shell {
         min-height: 100vh;
-        grid-template-rows: auto minmax(250px, 34vh) auto auto 14px;
+        grid-template-rows: auto minmax(220px, 34vh) auto auto 14px;
       }
       .brand-row { padding-left: 130px; }
       .brand-logo { left: 16px; width: 96px; height: 96px; }
       .main-nav { padding: 8px 16px; }
       .main-nav ul { justify-content: center; gap: 5px 8px; }
       .main-nav a { font-size: .68rem; }
+      .hero-banner { background-size: 100% 100%, contain; }
       .cards-section { gap: 12px; padding: 27px 18px 20px; }
       .info-card { padding: 24px 12px 14px; }
       .info-card p { font-size: .78rem; }
@@ -393,7 +391,8 @@
       .hero-banner {
         min-height: 210px;
         padding: 10px;
-        background-position: center;
+        background-size: 100% 100%, contain;
+        background-position: center, center;
       }
       .hero-personajes { max-width: 70%; max-height: 100%; }
       .cards-section {
